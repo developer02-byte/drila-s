@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services - Dr. Ila's Ayurveda</title>
+  <style>
+    /* Reset & Basic Base */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #fbfaf4; }
+
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap');
+
+    /* --- CSS VARIABLES & THEME SETUP --- */
+    :root {
+      --srv-col-primary: #16402a;    /* Deep Forest Green */
+      --srv-col-primary-dark: #0f2e1d;
+      --srv-col-accent: #c9a347;     /* Rich Gold */
+      --srv-col-accent-light: #e0c27b;
+      --srv-col-bg: #fbfaf4;         /* Warm Cream */
+      --srv-col-card-bg: #ffffff;
+      --srv-col-text-head: #1e3a2f;
+      --srv-col-text-body: #4a4a4a;
+      
+      --srv-font-head: 'Playfair Display', serif;
+      --srv-font-body: 'Manrope', sans-serif;
+      
+      --srv-shadow-card: 0 4px 20px rgba(22, 64, 42, 0.04);
+      --srv-shadow-hover: 0 12px 30px rgba(22, 64, 42, 0.08); /* Deeper lift */
+      
+      --srv-trans-std: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* --- SECTION LAYOUT --- */
+    .services-section {
+      background-color: var(--srv-col-bg);
+      background-image: radial-gradient(circle at top right, rgba(201, 163, 71, 0.03), transparent 40%);
+      color: var(--srv-col-text-body);
+      font-family: var(--srv-font-body);
+      padding: 5rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    .srv-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* --- TAB NAVIGATION --- */
+    .srv-tabs-nav-wrapper {
+      position: relative;
+      margin-bottom: 3.5rem;
+      /* Gradient masks for scroll indication on mobile */
+      mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+    }
+
+    .srv-tabs-nav {
+      display: flex;
+      justify-content: center; /* Center on desktop */
+      gap: 1rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      scrollbar-width: none; /* Hide scrollbar Firefox */
+      -ms-overflow-style: none; /* Hide scrollbar IE */
+    }
+    
+    .srv-tabs-nav::-webkit-scrollbar {
+      display: none; /* Hide scrollbar Chrome/Safari */
+    }
+
+    .srv-tab-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0.75rem 0;
+      margin: 0 0.5rem;
+      font-family: var(--srv-font-head);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #6c7c74; /* Muted Green-Grey */
+      white-space: nowrap;
+      position: relative;
+      transition: color var(--srv-trans-std), transform 0.2s ease;
+      /* For mobile tap targets */
+      touch-action: manipulation;
+    }
+
+    .srv-tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--srv-col-accent), var(--srv-col-accent-light));
+      transform: scaleX(0);
+      transform-origin: center right;
+      transition: transform 0.3s ease;
+    }
+
+    .srv-tab-btn:hover {
+      color: var(--srv-col-primary);
+      transform: translateY(-1px);
+    }
+
+    .srv-tab-btn.active {
+      color: var(--srv-col-accent);
+    }
+
+    .srv-tab-btn.active::after {
+      transform: scaleX(1);
+      transform-origin: center left;
+    }
+
+    /* --- CONTENT GRID --- */
+    .srv-content-panel {
+      display: none; /* Hidden by default */
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      animation: fadeInPanel 0.4s ease forwards;
+    }
+
+    .srv-content-panel.active {
+      display: grid;
+    }
+
+    /* --- SERVICE CARD --- */
+    .srv-card {
+      background-color: var(--srv-col-card-bg);
+      border-radius: 12px;
+      padding: 2.2rem 1.8rem;
+      box-shadow: var(--srv-shadow-card);
+      border: 1px solid rgba(22, 64, 42, 0.03); /* Subtle border */
+      position: relative;
+      overflow: hidden;
+      transition: all var(--srv-trans-std);
+      background: linear-gradient(145deg, #ffffff 0%, #fdfdfb 100%);
+      
+      /* Initial state for stagger anim */
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUpCard 0.5s ease forwards;
+      cursor: default;
+    }
+
+    .srv-card:hover {
+      transform: scale(1.04) translateY(-4px);
+      box-shadow: var(--srv-shadow-hover);
+      z-index: 2;
+    }
+
+    /* Warm overlay on hover */
+    .srv-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201, 163, 71, 0.05), rgba(251, 250, 244, 0.2));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .srv-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Decoration: Top Accent Line */
+    .srv-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--srv-col-accent);
+      opacity: 0;
+      transform: scaleX(0.8);
+      transition: all 0.3s ease;
+    }
+    .srv-card:hover::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .srv-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .srv-number {
+      font-family: var(--srv-font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--srv-col-accent);
+      background: rgba(201, 163, 71, 0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+
+    .srv-title {
+      font-family: var(--srv-font-head);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--srv-col-primary);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    /* --- ANIMATIONS --- */
+    @keyframes fadeInPanel {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUpCard {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* --- RESPONSIVE ADJUSTMENTS --- */
+    @media (max-width: 768px) {
+      .services-section {
+        padding: 4rem 1rem;
+      }
+      
+      .srv-tabs-nav-wrapper {
+        margin: 0 -1rem 2.5rem -1rem; /* Full bleed scroll */
+        padding: 0 1rem;
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+
+      .srv-tabs-nav {
+        justify-content: flex-start;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+
+      .srv-tab-btn {
+        background: rgba(22, 64, 42, 0.05); /* Slight fill pills */
+        padding: 0.6rem 1.2rem;
+        border-radius: 50px;
+        margin: 0 0.25rem;
+        font-size: 0.95rem;
+        color: var(--srv-col-primary);
+        border: 1px solid transparent;
+      }
+
+      .srv-tab-btn::after {
+        display: none; /* No underline method on mobile */
+      }
+
+      .srv-tab-btn.active {
+        background: var(--srv-col-primary);
+        color: #fff;
+        border-color: var(--srv-col-primary);
+        box-shadow: 0 4px 10px rgba(22, 64, 42, 0.2);
+      }
+
+      .srv-content-panel {
+        grid-template-columns: 1fr; /* 1 Column */
+        gap: 1.5rem;
+      }
+
+      .srv-card {
+        padding: 2rem 1.5rem;
+      }
+      
+      .srv-title {
+        font-size: 1.35rem; /* Larger font for readability on mobile */
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="services-section" id="services">
+  <div class="srv-container">
+    
+    <!-- Navigation Tabs -->
+    <div class="srv-tabs-nav-wrapper">
+      <nav class="srv-tabs-nav" id="srvTabs" role="tablist">
+        <!-- Generated buttons will go here if JS fails, but we assume JS works or we hardcode -->
+        <button class="srv-tab-btn active" data-target="cat-1">🩺 Medical & Wellness</button>
+        <button class="srv-tab-btn" data-target="cat-2">💆‍♀️ Panchkarma</button>
+        <button class="srv-tab-btn" data-target="cat-3">🧖‍♂️ Massage</button>
+        <button class="srv-tab-btn" data-target="cat-4">💇‍♀️ Hair & Skin</button>
+        <button class="srv-tab-btn" data-target="cat-5">🚿 Steam</button>
+        <button class="srv-tab-btn" data-target="cat-6">🦴 Pain Mgmt</button>
+        <button class="srv-tab-btn" data-target="cat-7">👰 Bridal</button>
+        <button class="srv-tab-btn" data-target="cat-8">🌿 Specialized</button>
+        <button class="srv-tab-btn" data-target="cat-9">👶 Child Care</button>
+      </nav>
+    </div>
+
+    <!-- Content Area: Category 1 -->
+    <div class="srv-content-panel active" id="cat-1">
+      <!-- 1 -->
+      <article class="srv-card" style="animation-delay: 0.05s;">
+        <div class="srv-card-header">
+          <span class="srv-number">01.</span>
+          <h3 class="srv-title">Infertility / PCOD / PCOS / Hirsutism / Extra Hair Growth</h3>
+        </div>
+      </article>
+      <!-- 2 -->
+      <article class="srv-card" style="animation-delay: 0.1s;">
+        <div class="srv-card-header">
+          <span class="srv-number">02.</span>
+          <h3 class="srv-title">Obesity / Hyperacidity / Gastritis</h3>
+        </div>
+      </article>
+      <!-- 3 -->
+      <article class="srv-card" style="animation-delay: 0.15s;">
+        <div class="srv-card-header">
+          <span class="srv-number">03.</span>
+          <h3 class="srv-title">Hair Loss / Hair Fall / Grey Hair</h3>
+        </div>
+      </article>
+      <!-- 4 -->
+      <article class="srv-card" style="animation-delay: 0.2s;">
+        <div class="srv-card-header">
+          <span class="srv-number">04.</span>
+          <h3 class="srv-title">Thyroid Disorders</h3>
+        </div>
+      </article>
+       <!-- 5 -->
+       <article class="srv-card" style="animation-delay: 0.25s;">
+        <div class="srv-card-header">
+          <span class="srv-number">05.</span>
+          <h3 class="srv-title">Psoriasis Treatment</h3>
+        </div>
+      </article>
+      <!-- 6 -->
+      <article class="srv-card" style="animation-delay: 0.3s;">
+        <div class="srv-card-header">
+          <span class="srv-number">06.</span>
+          <h3 class="srv-title">Joint Pain Management</h3>
+        </div>
+      </article>
+       <!-- 7 -->
+       <article class="srv-card" style="animation-delay: 0.35s;">
+        <div class="srv-card-header">
+          <span class="srv-number">07.</span>
+          <h3 class="srv-title">Children Balya Roga Treatment</h3>
+        </div>
+      </article>
+      <!-- 8 -->
+      <article class="srv-card" style="animation-delay: 0.4s;">
+        <div class="srv-card-header">
+          <span class="srv-number">08.</span>
+          <h3 class="srv-title">Sexual Health Treatment</h3>
+        </div>
+      </article>
+    </div>
+
+    <!-- Content Area: Category 2 -->
+    <div class="srv-content-panel" id="cat-2">
+      <article class="srv-card" style="animation-delay: 0.05s;">
+        <div class="srv-card-header"><span class="srv-number">09.</span><h3 class="srv-title">Panchkarma Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.1s;">
+        <div class="srv-card-header"><span class="srv-number">10.</span><h3 class="srv-title">Vamana (Medicated Emesis)</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.15s;">
+        <div class="srv-card-header"><span class="srv-number">11.</span><h3 class="srv-title">Virechan (Medicated Purgation)</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.2s;">
+        <div class="srv-card-header"><span class="srv-number">12.</span><h3 class="srv-title">Basti (Medicated Enema)</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.25s;">
+        <div class="srv-card-header"><span class="srv-number">13.</span><h3 class="srv-title">Nasya (Medicated Nasal Drops)</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.3s;">
+        <div class="srv-card-header"><span class="srv-number">14.</span><h3 class="srv-title">Shirodhara Therapy</h3></div>
+      </article>
+    </div>
+
+    <!-- Content Area: Category 3 -->
+    <div class="srv-content-panel" id="cat-3">
+      <article class="srv-card" style="animation-delay: 0.05s;">
+        <div class="srv-card-header"><span class="srv-number">15.</span><h3 class="srv-title">Classical Ayurvedic Massage</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.1s;">
+        <div class="srv-card-header"><span class="srv-number">16.</span><h3 class="srv-title">Aroma Massage</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.15s;">
+        <div class="srv-card-header"><span class="srv-number">17.</span><h3 class="srv-title">Reflexology Massage</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.2s;">
+        <div class="srv-card-header"><span class="srv-number">18.</span><h3 class="srv-title">Deep Tissue Massage</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.25s;">
+        <div class="srv-card-header"><span class="srv-number">19.</span><h3 class="srv-title">Thai Massage</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.3s;">
+        <div class="srv-card-header"><span class="srv-number">20.</span><h3 class="srv-title">International Massage</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.35s;">
+        <div class="srv-card-header"><span class="srv-number">21.</span><h3 class="srv-title">Signature Massage</h3></div>
+      </article>
+    </div>
+
+    <!-- Content Area: Category 4 -->
+    <div class="srv-content-panel" id="cat-4">
+      <article class="srv-card" style="animation-delay: 0.05s;">
+        <div class="srv-card-header"><span class="srv-number">22.</span><h3 class="srv-title">Hair Spa / Protein Hair Pack</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.1s;">
+        <div class="srv-card-header"><span class="srv-number">23.</span><h3 class="srv-title">Hair Growth Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.15s;">
+        <div class="srv-card-header"><span class="srv-number">24.</span><h3 class="srv-title">Anti-Hair Fall Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.2s;">
+        <div class="srv-card-header"><span class="srv-number">25.</span><h3 class="srv-title">Scalp Therapy</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.25s;">
+        <div class="srv-card-header"><span class="srv-number">26.</span><h3 class="srv-title">Facial Treatments</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.3s;">
+        <div class="srv-card-header"><span class="srv-number">27.</span><h3 class="srv-title">Acne & Pimple Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.35s;">
+        <div class="srv-card-header"><span class="srv-number">28.</span><h3 class="srv-title">Pigmentation Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.4s;">
+        <div class="srv-card-header"><span class="srv-number">29.</span><h3 class="srv-title">Skin Tightening</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.45s;">
+        <div class="srv-card-header"><span class="srv-number">30.</span><h3 class="srv-title">Under Eye Treatment (Akshi-Tarpan)</h3></div>
+      </article>
+    </div>
+
+    <!-- Content Area: Category 5 -->
+    <div class="srv-content-panel" id="cat-5">
+      <article class="srv-card" style="animation-delay: 0.05s;">
+        <div class="srv-card-header"><span class="srv-number">31.</span><h3 class="srv-title">Full Steam Bath</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.1s;">
+        <div class="srv-card-header"><span class="srv-number">32.</span><h3 class="srv-title">Partial Steam Bath</h3></div>
+      </article>
+    </div>
+
+    <!-- Content Area: Category 6 -->
+    <div class="srv-content-panel" id="cat-6">
+      <article class="srv-card" style="animation-delay: 0.05s;">
+        <div class="srv-card-header"><span class="srv-number">33.</span><h3 class="srv-title">Kati Basti (Back Pain Therapy)</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.1s;">
+        <div class="srv-card-header"><span class="srv-number">34.</span><h3 class="srv-title">Nabhi Basti (Gastric Balance Therapy)</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.15s;">
+        <div class="srv-card-header"><span class="srv-number">35.</span><h3 class="srv-title">Janu Basti / Janu Dhara (Knee Pain Therapy)</h3></div>
+      </article>
+    </div>
+
+    <!-- Content Area: Category 7 -->
+    <div class="srv-content-panel" id="cat-7">
+      <article class="srv-card" style="animation-delay: 0.05s;">
+        <div class="srv-card-header"><span class="srv-number">36.</span><h3 class="srv-title">Bridal Package</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.1s;">
+        <div class="srv-card-header"><span class="srv-number">37.</span><h3 class="srv-title">Diamond / Platinum Facial</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.15s;">
+        <div class="srv-card-header"><span class="srv-number">38.</span><h3 class="srv-title">Hair Styling & Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.2s;">
+        <div class="srv-card-header"><span class="srv-number">39.</span><h3 class="srv-title">Protein Hair Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.25s;">
+        <div class="srv-card-header"><span class="srv-number">40.</span><h3 class="srv-title">Makeup & Grooming Services</h3></div>
+      </article>
+    </div>
+
+    <!-- Content Area: Category 8 -->
+    <div class="srv-content-panel" id="cat-8">
+      <article class="srv-card" style="animation-delay: 0.05s;">
+        <div class="srv-card-header"><span class="srv-number">41.</span><h3 class="srv-title">Migraine Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.1s;">
+        <div class="srv-card-header"><span class="srv-number">42.</span><h3 class="srv-title">Stress & Anxiety Management</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.15s;">
+        <div class="srv-card-header"><span class="srv-number">43.</span><h3 class="srv-title">Sinus Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.2s;">
+        <div class="srv-card-header"><span class="srv-number">44.</span><h3 class="srv-title">Frozen Shoulder Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.25s;">
+        <div class="srv-card-header"><span class="srv-number">45.</span><h3 class="srv-title">Digestive Disorder Treatment</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.3s;">
+        <div class="srv-card-header"><span class="srv-number">46.</span><h3 class="srv-title">Weight Loss Therapy</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.35s;">
+        <div class="srv-card-header"><span class="srv-number">47.</span><h3 class="srv-title">Immunity Boosting Therapy</h3></div>
+      </article>
+    </div>
+
+    <!-- Content Area: Category 9 -->
+    <div class="srv-content-panel" id="cat-9">
+      <article class="srv-card" style="animation-delay: 0.05s;">
+        <div class="srv-card-header"><span class="srv-number">48.</span><h3 class="srv-title">Suvarna Prashan</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.1s;">
+        <div class="srv-card-header"><span class="srv-number">49.</span><h3 class="srv-title">Pediatric Ayurvedic Care</h3></div>
+      </article>
+      <article class="srv-card" style="animation-delay: 0.15s;">
+        <div class="srv-card-header"><span class="srv-number">50.</span><h3 class="srv-title">Child Immunity Therapy</h3></div>
+      </article>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.srv-tab-btn');
+      const panels = document.querySelectorAll('.srv-content-panel');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          // 1. Remove active state from all tabs and panels
+          tabs.forEach(t => t.classList.remove('active'));
+          panels.forEach(p => p.classList.remove('active'));
+
+          // 2. Add active state to clicked tab
+          tab.classList.add('active');
+
+          // 3. Keep clicked tab in view (smooth scroll for mobile)
+          tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+          // 4. Activate target panel
+          const target = tab.getAttribute('data-target');
+          const panel = document.getElementById(target);
+          if(panel) {
+            panel.classList.add('active');
+            
+            // 5. Trigger animation reset by forcing reflow of cards
+            // This ensures the stagger effect plays every time you switch tabs
+            const cards = panel.querySelectorAll('.srv-card');
+            cards.forEach(card => {
+              card.style.animation = 'none';
+              card.offsetHeight; /* trigger reflow */
+              card.style.animation = 'fadeInUpCard 0.5s ease forwards';
+            });
+          }
+        });
+      });
+    });
+  </script>
+</section>
+
+</body>
+</html>

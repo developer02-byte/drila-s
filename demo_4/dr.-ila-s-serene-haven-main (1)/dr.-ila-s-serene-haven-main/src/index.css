@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Ayurvedic Nature-Inspired Color Palette */
+    --background: 60 30% 98%;
+    --foreground: 30 20% 15%;
+
+    --card: 60 20% 99%;
+    --card-foreground: 30 20% 15%;
+
+    --popover: 60 20% 99%;
+    --popover-foreground: 30 20% 15%;
+
+    /* Primary: Earthy Gold/Brown */
+    --primary: 33 73% 40%;
+    --primary-foreground: 60 30% 98%;
+
+    /* Secondary: Sage Green */
+    --secondary: 100 25% 90%;
+    --secondary-foreground: 100 30% 25%;
+
+    /* Muted: Warm Cream */
+    --muted: 45 30% 94%;
+    --muted-foreground: 30 15% 45%;
+
+    /* Accent: Blue for CTAs */
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 20% 88%;
+    --input: 45 20% 88%;
+    --ring: 33 73% 40%;
+
+    --radius: 0.75rem;
+
+    /* Custom Ayurvedic Colors */
+    --sage: 100 25% 75%;
+    --sage-light: 100 30% 92%;
+    --sage-dark: 100 30% 35%;
+    --gold: 33 73% 40%;
+    --gold-light: 40 60% 85%;
+    --gold-dark: 30 70% 25%;
+    --terracotta: 20 60% 50%;
+    --cream: 45 40% 95%;
+    --forest: 150 30% 30%;
+
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 60 30% 98%;
+    --sidebar-foreground: 30 20% 25%;
+    --sidebar-primary: 33 73% 40%;
+    --sidebar-primary-foreground: 60 30% 98%;
+    --sidebar-accent: 100 25% 90%;
+    --sidebar-accent-foreground: 100 30% 25%;
+    --sidebar-border: 45 20% 88%;
+    --sidebar-ring: 33 73% 40%;
+  }
+
+  .dark {
+    --background: 30 20% 8%;
+    --foreground: 45 30% 92%;
+    --card: 30 20% 10%;
+    --card-foreground: 45 30% 92%;
+    --popover: 30 20% 10%;
+    --popover-foreground: 45 30% 92%;
+    --primary: 40 70% 50%;
+    --primary-foreground: 30 20% 8%;
+    --secondary: 100 20% 15%;
+    --secondary-foreground: 100 30% 85%;
+    --muted: 30 15% 18%;
+    --muted-foreground: 45 15% 65%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 15% 20%;
+    --input: 30 15% 20%;
+    --ring: 40 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Ayurvedic Button Variants */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 shadow-gold transition-all duration-300;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-accent/90 shadow-accent transition-all duration-300;
+  }
+
+  .btn-outline-gold {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300;
+  }
+
+  .btn-ghost-sage {
+    @apply text-sage-dark hover:bg-sage-light transition-all duration-300;
+  }
+
+  /* Card Styles */
+  .card-ayurveda {
+    @apply bg-card rounded-2xl shadow-soft border border-border/50 overflow-hidden transition-all duration-300 hover:shadow-elevated hover:-translate-y-1;
+  }
+
+  .card-service {
+    @apply bg-gradient-to-br from-card to-cream rounded-2xl shadow-soft border border-gold-light/30 overflow-hidden transition-all duration-500 hover:shadow-gold hover:-translate-y-2;
+  }
+
+  /* Section Styles */
+  .section-nature {
+    @apply relative bg-nature-pattern;
+  }
+
+  .section-cream {
+    @apply bg-gradient-to-b from-cream to-background;
+  }
+
+  .section-sage {
+    @apply bg-gradient-to-br from-sage-light via-background to-sage-light/50;
+  }
+
+  /* Text Styles */
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold via-terracotta to-gold-dark bg-clip-text text-transparent;
+  }
+
+  .text-gradient-sage {
+    @apply bg-gradient-to-r from-sage-dark via-forest to-sage-dark bg-clip-text text-transparent;
+  }
+
+  /* Decorative Elements */
+  .leaf-decoration {
+    @apply absolute opacity-10 pointer-events-none;
+  }
+
+  .divider-gold {
+    @apply h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto;
+  }
+
+  .divider-sage {
+    @apply h-0.5 w-32 bg-gradient-to-r from-transparent via-sage to-transparent mx-auto;
+  }
+
+  /* Input Styles */
+  .input-ayurveda {
+    @apply bg-cream/50 border-sage/30 focus:border-primary focus:ring-primary/20 rounded-xl transition-all duration-300;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply relative text-foreground/80 hover:text-primary transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .nav-link-active {
+    @apply text-primary after:w-full;
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-down {
+    animation: fadeInDown 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 3s ease-in-out infinite;
+  }
+
+  /* Stagger children */
+  .stagger-children > * {
+    @apply animate-fade-in-up;
+    animation-fill-mode: backwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cream;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-sage rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary;
+}

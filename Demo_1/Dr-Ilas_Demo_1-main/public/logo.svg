@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100">
+  <!-- Symbol: Stylized Lotus/Leaf -->
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#DAA520;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <g transform="translate(20, 10)">
+    <!-- Central Leaf -->
+    <path d="M40,80 Q10,50 40,10 Q70,50 40,80 Z" fill="url(#goldGradient)" />
+    <!-- Left Petal -->
+    <path d="M40,80 Q20,60 10,40 Q25,50 40,80 Z" fill="#B8860B" opacity="0.8" />
+    <!-- Right Petal -->
+    <path d="M40,80 Q60,60 70,40 Q55,50 40,80 Z" fill="#B8860B" opacity="0.8" />
+  </g>
+
+  <!-- Text: Dr Ila's -->
+  <text x="90" y="45" font-family="'Playfair Display', serif" font-size="32" fill="#F8F8F8" font-weight="bold">
+    Dr Ila's
+  </text>
+  
+  <!-- Text: Ayurveda -->
+  <text x="90" y="80" font-family="'Inter', sans-serif" font-size="24" fill="url(#goldGradient)" letter-spacing="2" font-weight="500">
+    AYURVEDA
+  </text>
+</svg>
